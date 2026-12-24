@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Late Night Video — pick a film, keep the receipt</title>
+<meta name="description" content="A late-night video rental counter. Swipe through 71 films, keep what you like, and tear off the receipt to send to someone.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Crect x='6' y='10' width='20' height='13' rx='2' fill='none' stroke='%23e6a34a' stroke-width='2'/%3E%3Ccircle cx='11' cy='16.5' r='2.4' fill='%23e6a34a'/%3E%3Ccircle cx='21' cy='16.5' r='2.4' fill='%23e6a34a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="solo">
+
+<div class="film-grain" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<main class="counter">
+
+  <header class="bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Late Night <em>Video</em></span>
+    </div>
+    <div class="bar-right">
+      <span class="open-dot" aria-hidden="true"></span>
+      <time id="clock" class="clock">01:07</time>
+    </div>
+  </header>
+
+  <p class="eyebrow" id="eyebrow">Open all night · 71 pictures on the shelf</p>
+
+  <section class="stage" id="stage" aria-label="Film deck">
+    <div class="lamp" aria-hidden="true"></div>
+    <div class="deck" id="deck"></div>
+    <div class="sleeve" id="sleeve" aria-hidden="true">
+      <div class="sleeve-stack" id="sleeveStack"></div>
+      <span class="sleeve-count" id="sleeveCount">0</span>
+      <span class="sleeve-label">kept</span>
+    </div>
+  </section>
+
+  <section class="controls" id="controls">
+    <button class="btn btn-pass" id="passBtn" type="button">
+      <span class="btn-word">Pass</span>
+      <span class="btn-hint">←</span>
+    </button>
+    <button class="btn btn-keep" id="keepBtn" type="button">
+      <span class="btn-word">Keep</span>
+      <span class="btn-hint">→</span>
+    </button>
+  </section>
+
+  <div class="tab-slot">
+    <button class="tab" id="tabBtn" type="button" hidden>
+      <span class="tab-ribbon" aria-hidden="true"></span>
+      Print receipt
+    </button>
+  </div>
+
+  <footer class="foot" id="foot">
+    <span id="progress">1 of 71</span>
+    <span class="foot-hint">Swipe · arrow keys · Z to undo</span>
+    <button class="link" id="resetBtn" type="button" hidden>Start over</button>
+  </footer>
+
+</main>
+
+<!-- desktop side panel: the receipt lives here -->
+<aside class="panel" id="panel" aria-label="Receipt">
+  <div class="panel-head">
+    <span class="panel-title">The receipt</span>
+    <span class="panel-sub" id="panelSub">Nothing kept yet</span>
+  </div>
+  <div class="paper-holder">
+    <div class="zig" aria-hidden="true"></div>
+    <div class="paper" id="paperDesktop"></div>
+  </div>
+  <p class="panel-note">Tear it off and send the link. Whoever opens it picks one and sends their answer back.</p>
+</aside>
+
+<!-- mobile receipt sheet -->
+<div class="sheet" id="sheet" hidden aria-hidden="true">
+  <div class="sheet-scrim" id="sheetScrim"></div>
+  <div class="sheet-inner" role="dialog" aria-modal="true" aria-label="Your receipt">
+    <div class="zig" aria-hidden="true"></div>
+    <div class="paper" id="paperMobile"></div>
+    <div class="sheet-actions">
+      <button class="btn btn-tear" id="tearBtn" type="button">Tear off &amp; send</button>
+      <button class="link link-close" id="closeSheetBtn" type="button">Back to the shelf</button>
+    </div>
+  </div>
+</div>
+
+<!-- result overlay: friend mode answer / reply view -->
+<div class="result" id="result" hidden>
+  <div class="result-inner" id="resultInner"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="films.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
